@@ -1,0 +1,113 @@
+Blue/Green Deployment RDS Aurora and RDS PostgreSQL
+===================================================
+
+Upgrades of RDS DB:
+
+1. Inplace Upgrades:
+Where you simply just override your older database with a newer
+database with just a simple click(new version)
+
+can lead to the longer downtime and then it may risk the safety of your production workload
+
+
+the current version includes all the important security patches and new capabilities that includes the database performance
+
+other way to upgrade is using the rds db cloning:
+and read replicas 
+so thsi method is difficult to manage and requires 
+the considerable planning and the orchrestration
+
+
+while safer than the first method this method is not full proof and 
+so you are not able to control the actual downtime of your database
+
+in order to ensure that you no longer have to make a choice
+between the availability and the security and the performance of the database 
+there came rds blue/green deployment into the picture
+
+amazon rds blue green deployment is a fully managed feature for aurora postgres with just a few clicks 
+with the mysql compatibility that makes the updates of the database safer, simpler and fast 
+
+switchover is fast as a minute
+
+
+many types of the database changes are:
+
+-> major/minor version upgrades
+-> schema changes 
+-> instance scaling 
+-> engine parameter changes
+-> maintenance updates 
+
+
+Main thing how this blue/green deployment works:
+
+-> creates a mirrored copy of the current prod environment(blue) as the green environment(called future production)
+-> set up the logical replication between the blue primary and the green primary 
+-> modify the green, add/remove the replicas test the changes in the green env before the switchover 
+
+by a few clicks amazon rds will create a blue environment that mirrors your green environment 
+
+-> make minimal to no changes in your blue env conf so there are no issues with the switchover
+-> once you confirm that you are ready to make the changes to the prod you can perform the switch over 
+-> depending on your workload you can actually complete the switch over in under a minute 
+-> you can do all this without any changes 
+so amazon rds handles the endpoint changes for you 
+-> multiple applications are there 
+
+-> after the promotions have been completed amazon rds
+-> so if you no longer need your older blue environment then pls delete that to lower your cost 
+-> blue/green deployment are safer, simpler and faster database upgrades with zero data loss as fast as a minute on amazon rds and aurora
+
+how does the switchover works?
+you can specify the timings of the swicthover from 60 seconds to 3600 seconds
+based on your applications recovery time object 
+which is called rto 
+
+if the switchover takes longer time than the expected duration then all the changes are reverted back 
+
+
+
+How does the switchover works?
+-> Runs the guardrails to check to verify 
+if the blue and the green environments
+are ready for switchover
+-> stops the new write operations on the 
+primary db instance in both the environments 
+-> drops the  connections to the db instances 
+in both the environments and does not allow the new connections
+-> waits for the replication to catch up in the green 
+environment so that they are in sync with the blue
+
+
+How does the switchover work?
+-> renames the db instances in the both environments
+(so the way the renaming works is how the green instances get the names of the current productions)
+
+-> that is teh reason customers does not have to make any changes to the green environment 
+-> it allows the connections to the databases in both the environments 
+
+-> allows the write operations on the primary instance in the new prod environment 
+-> after the switchover the previous primary db instance allows the read operations until it is rebooted 
+
+Pricing for the blue green deployment;
+ incur the same price for running your workloads on the green instances as you do for the blue instances
+includes the standard pricing for the db.instances, storage, read/write ios, and the enabled features
+approximately 2x the cost of running workloads on the db.instance for the lifespan of blue/green deployment 
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
